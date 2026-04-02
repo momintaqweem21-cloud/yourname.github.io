@@ -2,569 +2,475 @@
 
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Engagement Ceremony — Irha & Hassan</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;500&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zain & Rafia's Mehndi Mehfil</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@200;300;400;500&family=Great+Vibes&display=swap" rel="stylesheet"/>
 <style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --blush:       #f2d4cc;
+    --blush-deep:  #e8b4a4;
+    --rose-gold:   #b5746a;
+    --rose-dark:   #8a4f47;
+    --champagne:   #f7ede6;
+    --warm-white:  #fdf8f5;
+    --charcoal:    #2c2220;
+    --soft-gray:   #8a7f7d;
+    --nude:        #d4b0a8;
+  }
 
-:root {
-–rose-gold: #c9957c;
-–rose-gold-light: #e8b89e;
-–blush: #f5d9d0;
-–blush-deep: #e8c4b8;
-–cream: #fdf6f2;
-–petal: #f9ede8;
-–text-dark: #5a3a2e;
-–text-mid: #8b5e52;
-–text-light: #c4948a;
-–gold: #d4a96a;
-–gold-light: #e8c98d;
-}
-
-html { scroll-behavior: smooth; }
+- { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
 
 body {
-background-color: var(–cream);
-font-family: ‘Cormorant Garamond’, serif;
-color: var(–text-dark);
-overflow-x: hidden;
-min-height: 100vh;
-}
-
-/* === ANIMATED BACKGROUND === */
-.bg-canvas {
-position: fixed;
-inset: 0;
-z-index: 0;
-pointer-events: none;
-background: radial-gradient(ellipse at 20% 20%, #fce8df 0%, transparent 50%),
-radial-gradient(ellipse at 80% 80%, #f5ddd6 0%, transparent 50%),
-radial-gradient(ellipse at 50% 50%, #fdf6f2 0%, transparent 100%);
-}
-
-/* === FLOATING PETALS === */
-.petals-container {
-position: fixed;
-inset: 0;
-z-index: 1;
-pointer-events: none;
-overflow: hidden;
-}
-
-.petal {
-position: absolute;
-top: -60px;
-opacity: 0;
-animation: petalFall linear infinite;
-}
-
-.petal svg { display: block; }
-
-@keyframes petalFall {
-0% { transform: translateY(-60px) rotate(0deg) translateX(0); opacity: 0; }
-10% { opacity: 0.7; }
-90% { opacity: 0.4; }
-100% { transform: translateY(110vh) rotate(720deg) translateX(80px); opacity: 0; }
-}
-
-/* === MAIN WRAPPER === */
-.wrapper {
-position: relative;
-z-index: 2;
-max-width: 680px;
-margin: 0 auto;
-padding: 0 20px 60px;
-}
-
-/* === HEADER DECORATIVE LINE === */
-.deco-line {
-display: flex;
-align-items: center;
-gap: 12px;
-justify-content: center;
-margin-bottom: 6px;
-}
-
-.deco-line span {
-flex: 1;
-max-width: 100px;
-height: 1px;
-background: linear-gradient(to right, transparent, var(–rose-gold));
-}
-
-.deco-line span:last-child {
-background: linear-gradient(to left, transparent, var(–rose-gold));
-}
-
-.deco-line .diamond {
-width: 8px;
-height: 8px;
-background: var(–rose-gold);
-transform: rotate(45deg);
-}
-
-/* === HERO SECTION === */
-.hero {
-text-align: center;
-padding: 70px 20px 50px;
-position: relative;
-}
-
-.hero::before {
-content: ‘’;
-position: absolute;
-top: 0; left: 50%;
-transform: translateX(-50%);
-width: 1px;
-height: 50px;
-background: linear-gradient(to bottom, transparent, var(–rose-gold));
-}
-
-.tag {
-font-family: ‘Cinzel’, serif;
-font-size: 10px;
-letter-spacing: 5px;
-color: var(–rose-gold);
-text-transform: uppercase;
-margin-bottom: 28px;
-display: block;
-opacity: 0;
-animation: fadeUp 1s ease 0.3s forwards;
-}
-
-.floral-top {
-margin: 0 auto 20px;
-opacity: 0;
-animation: fadeIn 1.4s ease 0.5s forwards;
-width: 180px;
-}
-
-/* Decorative corner SVG clusters */
-.corner-floral {
-position: absolute;
-opacity: 0.18;
-}
-.corner-floral.tl { top: 0; left: 0; transform: scale(1); }
-.corner-floral.tr { top: 0; right: 0; transform: scaleX(-1); }
-.corner-floral.bl { bottom: 0; left: 0; transform: scaleY(-1); }
-.corner-floral.br { bottom: 0; right: 0; transform: scale(-1,-1); }
-
-h1.names {
-font-family: ‘Dancing Script’, cursive;
-font-size: clamp(3rem, 10vw, 5.5rem);
-font-weight: 600;
-color: var(–text-dark);
-line-height: 1.05;
-opacity: 0;
-animation: fadeUp 1s ease 0.7s forwards;
-position: relative;
-}
-
-.ampersand {
-color: var(–rose-gold);
-font-size: 1.1em;
-display: block;
-line-height: 0.9;
-}
-
-.sub-title {
-font-family: ‘Cinzel’, serif;
-font-size: 11px;
-letter-spacing: 6px;
-color: var(–text-light);
-text-transform: uppercase;
-margin-top: 18px;
-display: block;
-opacity: 0;
-animation: fadeUp 1s ease 0.9s forwards;
-}
-
-/* === DIVIDER FLORAL === */
-.floral-divider {
-text-align: center;
-margin: 40px 0;
-opacity: 0;
-animation: fadeIn 1s ease 1.1s forwards;
-}
-
-/* === CARD === */
-.card {
-background: rgba(255,255,255,0.65);
-backdrop-filter: blur(20px);
--webkit-backdrop-filter: blur(20px);
-border: 1px solid rgba(201, 149, 124, 0.2);
-border-radius: 2px;
-padding: 50px 40px;
-position: relative;
-overflow: hidden;
-opacity: 0;
-animation: fadeUp 1s ease 1.3s forwards;
-box-shadow: 0 4px 40px rgba(201,149,124,0.1), 0 1px 3px rgba(201,149,124,0.08);
-}
-
-.card::before, .card::after {
-content: ‘’;
-position: absolute;
-width: 60px;
-height: 60px;
-border-color: var(–rose-gold-light);
-border-style: solid;
-opacity: 0.4;
-}
-.card::before { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
-.card::after { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
-
-.card-inner-corner-tl, .card-inner-corner-br {
-position: absolute;
-width: 60px; height: 60px;
-border-color: var(–rose-gold-light);
-border-style: solid;
-opacity: 0.4;
-}
-.card-inner-corner-tl { top: 12px; right: 12px; border-width: 1px 1px 0 0; }
-.card-inner-corner-br { bottom: 12px; left: 12px; border-width: 0 0 1px 1px; }
-
-.info-block {
-text-align: center;
-margin-bottom: 34px;
-}
-
-.info-block:last-child { margin-bottom: 0; }
-
-.info-label {
-font-family: ‘Cinzel’, serif;
-font-size: 9px;
-letter-spacing: 4px;
-color: var(–rose-gold);
-text-transform: uppercase;
-margin-bottom: 10px;
-display: block;
-}
-
-.info-text {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: 1.5rem;
-color: var(–text-dark);
+background: var(–warm-white);
+color: var(–charcoal);
+font-family: ‘Jost’, sans-serif;
 font-weight: 300;
-font-style: italic;
-line-height: 1.4;
+overflow-x: hidden;
 }
 
-.info-text strong {
-font-weight: 600;
-font-style: normal;
-display: block;
-font-size: 1.7rem;
-}
-
-.divider-small {
-width: 50px;
-height: 1px;
-background: linear-gradient(to right, transparent, var(–rose-gold), transparent);
-margin: 24px auto;
-}
-
-/* === DATE CIRCLE === */
-.date-ring {
-width: 160px;
-height: 160px;
-border-radius: 50%;
-border: 1px solid rgba(201,149,124,0.35);
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-margin: 0 auto 10px;
+/* ── HERO ── */
+.hero {
 position: relative;
-background: radial-gradient(circle, rgba(248,235,230,0.8) 0%, rgba(253,246,242,0.5) 100%);
-box-shadow: 0 0 0 8px rgba(201,149,124,0.06), 0 0 0 16px rgba(201,149,124,0.03);
+height: 100vh;
+min-height: 600px;
+overflow: hidden;
+display: flex;
+align-items: flex-end;
 }
 
-.date-ring::before {
+.hero-img {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: center top;
+filter: brightness(0.6) saturate(0.7);
+transform: scale(1.04);
+animation: slowzoom 14s ease-out forwards;
+}
+
+@keyframes slowzoom {
+from { transform: scale(1.04); }
+to   { transform: scale(1); }
+}
+
+.hero-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(
+160deg,
+rgba(44,34,32,0.1) 0%,
+rgba(181,116,106,0.15) 40%,
+rgba(44,34,32,0.8) 100%
+);
+}
+
+.corner-lines {
+position: absolute;
+top: 32px; left: 32px;
+z-index: 3;
+width: 50px; height: 50px;
+opacity: 0;
+animation: fadeIn 1s ease forwards 0.5s;
+}
+.corner-lines::before,
+.corner-lines::after {
 content: ‘’;
 position: absolute;
-inset: 6px;
-border-radius: 50%;
-border: 1px dashed rgba(201,149,124,0.3);
+background: var(–rose-gold);
+}
+.corner-lines::before { width: 50px; height: 1px; top: 0; left: 0; }
+.corner-lines::after  { width: 1px; height: 50px; top: 0; left: 0; }
+
+.hero-content {
+position: relative;
+z-index: 3;
+padding: 0 6vw 8vh;
+max-width: 760px;
 }
 
-.date-day {
-font-family: ‘Cinzel’, serif;
-font-size: 2.8rem;
-font-weight: 500;
-color: var(–text-dark);
-line-height: 1;
-}
-
-.date-month {
-font-family: ‘Cinzel’, serif;
-font-size: 0.65rem;
-letter-spacing: 3px;
-color: var(–rose-gold);
+.eyebrow {
+font-weight: 200;
+font-size: clamp(0.65rem, 1.4vw, 0.8rem);
+letter-spacing: 0.45em;
 text-transform: uppercase;
-margin-top: 4px;
+color: var(–blush);
+margin-bottom: 1rem;
+opacity: 0;
+animation: slideRight 0.9s ease forwards 0.4s;
 }
 
-.date-year {
-font-family: ‘Cormorant Garamond’, serif;
-font-size: 0.85rem;
-color: var(–text-light);
-letter-spacing: 2px;
-margin-top: 2px;
-font-style: italic;
+.hero-title {
+font-family: ‘Great Vibes’, cursive;
+font-size: clamp(4.5rem, 11vw, 9rem);
+color: var(–warm-white);
+line-height: 0.9;
+opacity: 0;
+animation: slideRight 0.9s ease forwards 0.7s;
+text-shadow: 0 2px 40px rgba(181,116,106,0.4);
 }
 
-/* === TIME & VENUE SECTION === */
-.details-grid {
+.hero-title em {
+color: var(–blush-deep);
+font-style: normal;
+}
+
+.hero-rule {
+width: 0;
+height: 1px;
+background: var(–rose-gold);
+margin: 1.6rem 0 1.2rem;
+animation: growLine 1s ease forwards 1.1s;
+}
+
+@keyframes growLine { to { width: 120px; } }
+
+.hero-names {
+font-weight: 200;
+font-size: clamp(0.75rem, 1.6vw, 0.9rem);
+letter-spacing: 0.3em;
+color: var(–nude);
+text-transform: uppercase;
+opacity: 0;
+animation: slideRight 0.9s ease forwards 1.2s;
+}
+
+@keyframes slideRight {
+from { opacity: 0; transform: translateX(-20px); }
+to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* ── INFO STRIP ── */
+.info-strip {
+background: var(–charcoal);
 display: grid;
 grid-template-columns: 1fr 1px 1fr;
-gap: 0;
-margin-top: 10px;
+align-items: center;
 }
 
-.details-sep {
-background: linear-gradient(to bottom, transparent, var(–rose-gold-light), transparent);
-margin: 10px 0;
-}
-
-.detail-item {
-padding: 10px 20px;
+.info-cell {
+padding: 2.8rem 4vw;
 text-align: center;
 }
 
-/* === BOTTOM FLOURISH === */
-.bottom-section {
-text-align: center;
-margin-top: 50px;
-opacity: 0;
-animation: fadeIn 1s ease 1.6s forwards;
+.info-label {
+font-size: 0.62rem;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(–rose-gold);
+margin-bottom: 0.7rem;
 }
 
-.final-wish {
-font-family: ‘Dancing Script’, cursive;
-font-size: 1.8rem;
-color: var(–text-mid);
+.info-value {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+color: var(–warm-white);
+line-height: 1.1;
+}
+
+.info-sub {
+font-size: 0.8rem;
+color: var(–soft-gray);
+margin-top: 0.4rem;
+letter-spacing: 0.05em;
+}
+
+.info-sep {
+width: 1px;
+height: 70px;
+background: linear-gradient(to bottom, transparent, var(–rose-gold), transparent);
+}
+
+/* ── SPLIT ── */
+.split {
+display: grid;
+grid-template-columns: 1fr 1fr;
+min-height: 480px;
+}
+
+.split-img {
+position: relative;
+overflow: hidden;
+}
+
+.split-img img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: center 20%;
+filter: saturate(0.65) brightness(0.9);
+transition: transform 0.8s ease;
+}
+.split-img:hover img { transform: scale(1.04); }
+
+.split-img-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(to right, transparent 60%, var(–champagne));
+}
+
+.split-content {
+background: var(–champagne);
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding: 4rem 5vw;
+}
+
+.section-label {
+font-size: 0.6rem;
+letter-spacing: 0.4em;
+text-transform: uppercase;
+color: var(–rose-gold);
+margin-bottom: 1.2rem;
+}
+
+.split-heading {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(1.4rem, 2.6vw, 2rem);
 font-weight: 400;
-line-height: 1.4;
+color: var(–charcoal);
+line-height: 1.45;
+margin-bottom: 1.6rem;
 }
 
-/* === ANIMATIONS === */
-@keyframes fadeUp {
-from { opacity: 0; transform: translateY(24px); }
-to { opacity: 1; transform: translateY(0); }
+.split-heading em {
+color: var(–rose-dark);
+font-style: italic;
 }
 
-@keyframes fadeIn {
-from { opacity: 0; }
-to { opacity: 1; }
+.hosts-list {
+list-style: none;
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem 1.2rem;
 }
 
-/* === RESPONSIVE === */
-@media (max-width: 480px) {
-.card { padding: 40px 24px; }
-.details-grid { grid-template-columns: 1fr; }
-.details-sep { height: 1px; width: 60%; margin: 0 auto; background: linear-gradient(to right, transparent, var(–rose-gold-light), transparent); }
+.hosts-list li {
+font-size: 0.75rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(–rose-dark);
+position: relative;
+}
+
+.hosts-list li:not(:last-child)::after {
+content: ‘·’;
+position: absolute;
+right: -0.7rem;
+color: var(–nude);
+}
+
+/* ── ACTIVITIES ── */
+.activities {
+background: var(–warm-white);
+padding: 5rem 6vw;
+text-align: center;
+}
+
+.activities-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(1.6rem, 3vw, 2.2rem);
+font-style: italic;
+color: var(–charcoal);
+margin-bottom: 0.5rem;
+}
+
+.activities-sub {
+font-size: 0.72rem;
+letter-spacing: 0.35em;
+color: var(–soft-gray);
+text-transform: uppercase;
+margin-bottom: 3rem;
+}
+
+.activities-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+gap: 1px;
+max-width: 680px;
+margin: 0 auto;
+border: 1px solid var(–blush);
+background: var(–blush);
+}
+
+.activity-card {
+padding: 2.5rem 1.5rem;
+background: var(–warm-white);
+transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+cursor: default;
+}
+
+.activity-card:hover {
+background: var(–blush);
+transform: translateY(-5px);
+box-shadow: 0 14px 32px rgba(181,116,106,0.18);
+z-index: 1;
+position: relative;
+}
+
+.activity-icon {
+font-size: 1.8rem;
+display: block;
+margin-bottom: 0.8rem;
+}
+
+.activity-name {
+font-family: ‘Playfair Display’, serif;
+font-size: 0.95rem;
+color: var(–rose-dark);
+}
+
+/* ── FOOTER ── */
+footer {
+background: var(–charcoal);
+padding: 4.5rem 2rem 3rem;
+text-align: center;
+}
+
+.footer-script {
+font-family: ‘Great Vibes’, cursive;
+font-size: clamp(3rem, 8vw, 5.5rem);
+color: var(–blush-deep);
+line-height: 1;
+margin-bottom: 1rem;
+}
+
+.footer-rule {
+width: 40px;
+height: 1px;
+background: var(–rose-gold);
+margin: 1.2rem auto;
+}
+
+.footer-meta {
+font-size: 0.68rem;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(–soft-gray);
+}
+
+/* responsive */
+@media (max-width: 640px) {
+.split { grid-template-columns: 1fr; }
+.split-img { height: 260px; }
+.split-img-overlay { background: linear-gradient(to bottom, transparent 60%, var(–champagne)); }
+.info-strip { grid-template-columns: 1fr; }
+.info-sep { width: 60px; height: 1px; margin: 0 auto; }
 }
 </style>
 
 </head>
 <body>
 
-<!-- Background -->
+<!-- HERO -->
 
-<div class="bg-canvas"></div>
+<section class="hero">
+  <img class="hero-img"
+       src="/mnt/user-data/uploads/6783cfd6-73f3-47c0-a551-0da5bedaad07.jpeg"
+       alt="Mehndi venue"/>
+  <div class="hero-overlay"></div>
+  <div class="corner-lines"></div>
+  <div class="hero-content">
+    <p class="eyebrow">You are cordially invited to</p>
+    <h1 class="hero-title">Mehndi<br/><em>Mehfil</em></h1>
+    <div class="hero-rule"></div>
+    <p class="hero-names">Zain &amp; Rafia</p>
+  </div>
+</section>
 
-<!-- Floating Petals -->
+<!-- INFO STRIP -->
 
-<div class="petals-container" id="petals"></div>
-
-<div class="wrapper">
-
-  <!-- Hero -->
-
-  <section class="hero">
-    <span class="tag">You are cordially invited</span>
-
-```
-<!-- Top floral SVG -->
-<div class="floral-top">
-  <svg viewBox="0 0 200 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <!-- Center rose -->
-    <circle cx="100" cy="50" r="14" fill="#e8c4b8" opacity="0.6"/>
-    <circle cx="100" cy="50" r="9" fill="#d4a096" opacity="0.7"/>
-    <circle cx="100" cy="50" r="5" fill="#c9957c" opacity="0.9"/>
-    <!-- Petals center rose -->
-    <ellipse cx="100" cy="33" rx="6" ry="10" fill="#f0cfc6" opacity="0.75"/>
-    <ellipse cx="100" cy="67" rx="6" ry="10" fill="#f0cfc6" opacity="0.75"/>
-    <ellipse cx="83" cy="50" rx="10" ry="6" fill="#f0cfc6" opacity="0.75"/>
-    <ellipse cx="117" cy="50" rx="10" ry="6" fill="#f0cfc6" opacity="0.75"/>
-    <ellipse cx="88" cy="38" rx="7" ry="9" fill="#eec9bf" opacity="0.6" transform="rotate(-45 88 38)"/>
-    <ellipse cx="112" cy="38" rx="7" ry="9" fill="#eec9bf" opacity="0.6" transform="rotate(45 112 38)"/>
-    <ellipse cx="88" cy="62" rx="7" ry="9" fill="#eec9bf" opacity="0.6" transform="rotate(45 88 62)"/>
-    <ellipse cx="112" cy="62" rx="7" ry="9" fill="#eec9bf" opacity="0.6" transform="rotate(-45 112 62)"/>
-    <!-- Left small flower -->
-    <circle cx="52" cy="48" r="8" fill="#e8c4b8" opacity="0.5"/>
-    <circle cx="52" cy="48" r="4" fill="#c9957c" opacity="0.7"/>
-    <ellipse cx="52" cy="37" rx="4" ry="7" fill="#f0cfc6" opacity="0.65"/>
-    <ellipse cx="52" cy="59" rx="4" ry="7" fill="#f0cfc6" opacity="0.65"/>
-    <ellipse cx="41" cy="48" rx="7" ry="4" fill="#f0cfc6" opacity="0.65"/>
-    <ellipse cx="63" cy="48" rx="7" ry="4" fill="#f0cfc6" opacity="0.65"/>
-    <!-- Right small flower -->
-    <circle cx="148" cy="48" r="8" fill="#e8c4b8" opacity="0.5"/>
-    <circle cx="148" cy="48" r="4" fill="#c9957c" opacity="0.7"/>
-    <ellipse cx="148" cy="37" rx="4" ry="7" fill="#f0cfc6" opacity="0.65"/>
-    <ellipse cx="148" cy="59" rx="4" ry="7" fill="#f0cfc6" opacity="0.65"/>
-    <ellipse cx="137" cy="48" rx="7" ry="4" fill="#f0cfc6" opacity="0.65"/>
-    <ellipse cx="159" cy="48" rx="7" ry="4" fill="#f0cfc6" opacity="0.65"/>
-    <!-- Leaves -->
-    <path d="M68 55 Q75 42 82 52" stroke="#b8c9a0" stroke-width="1.5" fill="none" opacity="0.7"/>
-    <path d="M118 52 Q125 42 132 55" stroke="#b8c9a0" stroke-width="1.5" fill="none" opacity="0.7"/>
-    <!-- Stem lines -->
-    <line x1="66" y1="50" x2="85" y2="50" stroke="#c9b4a8" stroke-width="0.8" opacity="0.5"/>
-    <line x1="115" y1="50" x2="134" y2="50" stroke="#c9b4a8" stroke-width="0.8" opacity="0.5"/>
-    <!-- Tiny buds -->
-    <circle cx="22" cy="50" r="5" fill="#f0cfc6" opacity="0.5"/>
-    <circle cx="22" cy="50" r="2.5" fill="#c9957c" opacity="0.6"/>
-    <circle cx="178" cy="50" r="5" fill="#f0cfc6" opacity="0.5"/>
-    <circle cx="178" cy="50" r="2.5" fill="#c9957c" opacity="0.6"/>
-    <line x1="27" y1="50" x2="42" y2="50" stroke="#c9b4a8" stroke-width="0.8" opacity="0.4"/>
-    <line x1="158" y1="50" x2="173" y2="50" stroke="#c9b4a8" stroke-width="0.8" opacity="0.4"/>
-  </svg>
+<div class="info-strip">
+  <div class="info-cell">
+    <p class="info-label">Date &amp; Time</p>
+    <p class="info-value">10 April</p>
+    <p class="info-sub">6:00 PM onwards</p>
+  </div>
+  <div class="info-sep"></div>
+  <div class="info-cell">
+    <p class="info-label">Venue</p>
+    <p class="info-value">Jhawri House</p>
+    <p class="info-sub">Behind Golden Palm Marriage Hall, Sargodha</p>
+  </div>
 </div>
 
-<h1 class="names">
-  Irha
-  <span class="ampersand">&</span>
-  Hassan
-</h1>
-<span class="sub-title">Engagement Ceremony</span>
-```
+<!-- SPLIT -->
 
-  </section>
+<div class="split">
+  <div class="split-img">
+    <img src="/mnt/user-data/uploads/6783cfd6-73f3-47c0-a551-0da5bedaad07.jpeg" alt="Venue"/>
+    <div class="split-img-overlay"></div>
+  </div>
+  <div class="split-content">
+    <p class="section-label">With love from</p>
+    <h2 class="split-heading">Together with their families,<br/>they joyfully invite you<br/>to <em>celebrate with them</em></h2>
+    <ul class="hosts-list">
+      <li>Hussain</li>
+      <li>Daniyal</li>
+      <li>Hira</li>
+      <li>Mehrma</li>
+      <li>Hassan</li>
+    </ul>
+  </div>
+</div>
 
-  <!-- Floral Divider -->
+<!-- ACTIVITIES -->
 
-  <div class="floral-divider">
-    <div class="deco-line">
-      <span></span>
-      <div class="diamond"></div>
-      <svg width="32" height="20" viewBox="0 0 32 20" fill="none">
-        <path d="M16 2 Q20 10 16 18 Q12 10 16 2Z" fill="#e8c4b8" opacity="0.8"/>
-        <path d="M2 10 Q10 6 16 10 Q10 14 2 10Z" fill="#e8c4b8" opacity="0.6"/>
-        <path d="M30 10 Q22 6 16 10 Q22 14 30 10Z" fill="#e8c4b8" opacity="0.6"/>
-      </svg>
-      <div class="diamond"></div>
-      <span></span>
+<section class="activities">
+  <h2 class="activities-title">An Evening to Remember</h2>
+  <p class="activities-sub">The night promises</p>
+  <div class="activities-grid">
+    <div class="activity-card">
+      <span class="activity-icon">🎶</span>
+      <p class="activity-name">Live Singing</p>
+    </div>
+    <div class="activity-card">
+      <span class="activity-icon">💃</span>
+      <p class="activity-name">Dancing</p>
+    </div>
+    <div class="activity-card">
+      <span class="activity-icon">🍽️</span>
+      <p class="activity-name">Fine Food</p>
+    </div>
+    <div class="activity-card">
+      <span class="activity-icon">🌿</span>
+      <p class="activity-name">Mehndi &amp; Bangles</p>
     </div>
   </div>
+</section>
 
-  <!-- Main Card -->
+<!-- FOOTER -->
 
-  <div class="card">
-    <div class="card-inner-corner-tl"></div>
-    <div class="card-inner-corner-br"></div>
-
-```
-<!-- Full Names -->
-<div class="info-block">
-  <span class="info-label">The Bride</span>
-  <p class="info-text"><strong>Irha Imtiaz</strong></p>
-</div>
-
-<div class="divider-small"></div>
-
-<div class="info-block">
-  <span class="info-label">The Groom</span>
-  <p class="info-text"><strong>Sardar Muhammad Hassan Maken</strong></p>
-</div>
-
-<div class="divider-small"></div>
-
-<!-- Date Circle -->
-<div class="info-block">
-  <span class="info-label">Save the Date</span>
-  <div class="date-ring">
-    <span class="date-day">03</span>
-    <span class="date-month">April</span>
-    <span class="date-year">2026</span>
-  </div>
-</div>
-
-<!-- Time & Venue -->
-<div class="details-grid">
-  <div class="detail-item">
-    <span class="info-label">Time</span>
-    <p class="info-text" style="font-size:1.25rem;">6:00 PM</p>
-    <p class="info-text" style="font-size:0.95rem; color:var(--text-light);">Evening</p>
-  </div>
-  <div class="details-sep"></div>
-  <div class="detail-item">
-    <span class="info-label">Venue</span>
-    <p class="info-text" style="font-size:1.25rem;">Kot Bhai Khan</p>
-  </div>
-</div>
-```
-
-  </div>
-
-  <!-- Bottom flourish -->
-
-  <div class="bottom-section">
-    <div class="floral-divider" style="margin-bottom: 24px;">
-      <svg width="160" height="40" viewBox="0 0 160 40" fill="none">
-        <line x1="0" y1="20" x2="55" y2="20" stroke="#e0b8aa" stroke-width="0.8" opacity="0.6"/>
-        <circle cx="65" cy="20" r="5" fill="#f0cfc6" opacity="0.8"/>
-        <circle cx="65" cy="20" r="2.5" fill="#c9957c" opacity="0.9"/>
-        <circle cx="80" cy="20" r="7" fill="#e8c4b8" opacity="0.8"/>
-        <circle cx="80" cy="20" r="3.5" fill="#c9957c" opacity="0.95"/>
-        <circle cx="95" cy="20" r="5" fill="#f0cfc6" opacity="0.8"/>
-        <circle cx="95" cy="20" r="2.5" fill="#c9957c" opacity="0.9"/>
-        <line x1="105" y1="20" x2="160" y2="20" stroke="#e0b8aa" stroke-width="0.8" opacity="0.6"/>
-        <path d="M80 10 Q84 14 80 18 Q76 14 80 10Z" fill="#eec9bf" opacity="0.7"/>
-        <path d="M80 22 Q84 26 80 30 Q76 26 80 22Z" fill="#eec9bf" opacity="0.7"/>
-      </svg>
-    </div>
-    <p class="final-wish">With love & joy, we begin forever</p>
-  </div>
-
-</div>
+<footer>
+  <p class="footer-script">Zain &amp; Rafia</p>
+  <div class="footer-rule"></div>
+  <p class="footer-meta">Mehndi Mehfil &nbsp;·&nbsp; 10 April &nbsp;·&nbsp; Jhawri House, Sargodha</p>
+</footer>
 
 <script>
-  // === FLOATING PETALS ===
-  const container = document.getElementById('petals');
-  const colors = ['#f5d9d0', '#e8c4b8', '#f9ede8', '#d4a096', '#eec9bf'];
+  const els = document.querySelectorAll('.info-cell, .split-content, .activity-card, .split-img');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
 
-  function createPetal() {
-    const petal = document.createElement('div');
-    petal.className = 'petal';
-    const size = 10 + Math.random() * 18;
-    const x = Math.random() * 100;
-    const duration = 8 + Math.random() * 12;
-    const delay = Math.random() * 10;
-    const color = colors[Math.floor(Math.random() * colors.length)];
-
-    petal.style.cssText = `
-      left: ${x}%;
-      animation-duration: ${duration}s;
-      animation-delay: ${delay}s;
-    `;
-
-    petal.innerHTML = `
-      <svg width="${size}" height="${size * 1.4}" viewBox="0 0 20 28" fill="none">
-        <ellipse cx="10" cy="14" rx="8" ry="13" fill="${color}" opacity="0.8"/>
-      </svg>
-    `;
-
-    container.appendChild(petal);
-    setTimeout(() => petal.remove(), (duration + delay) * 1000);
-  }
-
-  // Initial burst
-  for (let i = 0; i < 18; i++) createPetal();
-  // Ongoing
-  setInterval(createPetal, 900);
+  els.forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(22px)';
+    el.style.transition = `opacity 0.7s ease ${i * 0.08}s, transform 0.7s ease ${i * 0.08}s`;
+    obs.observe(el);
+  });
 </script>
 
 </body>
